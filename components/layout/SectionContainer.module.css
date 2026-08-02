@@ -1,0 +1,4 @@
+.inset {
+  /* Same inset formula as the Hero's kickerGroup / headline / quoteBlock */
+  padding-inline: var(--space-section-x, max(5.6vw, 2rem));
+}

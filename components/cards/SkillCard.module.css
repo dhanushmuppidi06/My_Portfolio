@@ -1,0 +1,7 @@
+.name {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-albert-sans);
+  font-weight: 400;
+  font-size: 1.05rem;
+  color: var(--ink);
+}

@@ -1,0 +1,39 @@
+/*
+ * Shared reveal variants. All four use the Hero's easing curve
+ * (--ease-primary) and default duration (0.8s) — only the starting
+ * transform differs. Toggled by JS adding/removing .inView (see useInView),
+ * rather than @keyframes, so any variant can be re-triggered or composed.
+ */
+
+.reveal {
+  transition-property: opacity, transform;
+  transition-timing-function: var(--ease-primary);
+}
+
+/* fadeUp: default. Mirrors the Hero's .intro / .socialLink / .quoteMark entrance. */
+.fadeUp {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+/* lineUp: larger offset, for headline-scale text. Mirrors the Hero's .headlineLine. */
+.lineUp {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+/* fadeIn: opacity only, no movement. For images/backgrounds where a shift looks wrong. */
+.fadeIn {
+  opacity: 0;
+}
+
+/* scaleIn: subtle zoom-in. Mirrors the Hero's .layerBase portrait entrance. */
+.scaleIn {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.reveal.inView {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}

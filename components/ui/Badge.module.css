@@ -1,0 +1,21 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--gridline);
+  font-family: var(--font-fragment-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0.85;
+  transition: border-color 0.3s ease, color 0.4s ease;
+}
+
+.accent {
+  border-color: var(--accent);
+  color: var(--accent);
+  opacity: 1;
+}

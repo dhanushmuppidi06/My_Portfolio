@@ -1,0 +1,21 @@
+.role {
+  margin: 0;
+  font-family: var(--font-albert-sans);
+  font-weight: 500;
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+
+.org {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+
+.summary {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--ink);
+  opacity: 0.75;
+}

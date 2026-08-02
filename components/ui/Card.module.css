@@ -1,0 +1,42 @@
+.card {
+  position: relative;
+  border: 1px solid var(--gridline);
+  background: var(--paper);
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(10, 14, 20, 0.06);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.8s var(--ease-primary), transform 0.8s var(--ease-primary),
+    border-color 0.3s ease, box-shadow 0.3s var(--ease-primary), background-color 0.4s ease;
+}
+
+.radius-normal {
+  border-radius: 1.25rem;
+}
+
+.radius-large {
+  border-radius: 1.75rem;
+}
+
+.padding-normal {
+  padding: 1.75rem;
+}
+
+.padding-none {
+  padding: 0;
+}
+
+.card.inView {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.interactive {
+  cursor: pointer;
+}
+
+.interactive:hover {
+  border-color: var(--accent);
+  box-shadow: 0 12px 28px rgba(10, 14, 20, 0.1);
+  transform: translateY(-4px);
+}

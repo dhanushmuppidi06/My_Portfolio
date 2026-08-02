@@ -1,0 +1,35 @@
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.gap-sm {
+  gap: var(--space-sm, 1.5rem);
+}
+.gap-md {
+  gap: var(--space-md, 2.5rem);
+}
+.gap-lg {
+  gap: var(--space-lg, 4rem);
+}
+
+@media (min-width: 640px) {
+  .cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .cols-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .cols-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .cols-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

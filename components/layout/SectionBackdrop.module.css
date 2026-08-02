@@ -1,0 +1,81 @@
+.backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Identical formula to the Hero's .gridLayer, just lower opacity since
+   it's now sitting behind content rather than a full-bleed portrait. */
+.gridLayer {
+  position: absolute;
+  inset: 0;
+  opacity: 0.4;
+  background-image: repeating-linear-gradient(
+      to right,
+      var(--gridline) 0,
+      var(--gridline) 1px,
+      transparent 1px,
+      transparent calc(100% / 12)
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      var(--gridline) 0,
+      var(--gridline) 1px,
+      transparent 1px,
+      transparent calc(100% / 6)
+    );
+}
+
+/* Identical formula to the Hero's .circle. */
+.circle {
+  position: absolute;
+  width: min(60vw, 56rem);
+  aspect-ratio: 1 / 1;
+  top: -20%;
+  border-radius: 50%;
+  border: 1px solid var(--gridline);
+}
+
+.circle.left {
+  left: -12%;
+}
+
+.circle.right {
+  right: -12%;
+}
+
+/* Soft ambient glow using the existing accent token only. */
+.glow {
+  position: absolute;
+  width: 40rem;
+  height: 40rem;
+  right: -10%;
+  bottom: -30%;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 14%, transparent) 0%, transparent 70%);
+}
+
+@media (max-width: 767px) {
+  .gridLayer {
+    opacity: 0.25;
+    background-image: repeating-linear-gradient(
+        to right,
+        var(--gridline) 0,
+        var(--gridline) 1px,
+        transparent 1px,
+        transparent calc(100% / 4)
+      ),
+      repeating-linear-gradient(
+        to bottom,
+        var(--gridline) 0,
+        var(--gridline) 1px,
+        transparent 1px,
+        transparent calc(100% / 8)
+      );
+  }
+  .circle {
+    width: 120vw;
+  }
+}

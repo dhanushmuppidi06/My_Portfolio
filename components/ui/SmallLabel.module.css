@@ -1,0 +1,16 @@
+.label {
+  display: inline-block;
+  font-family: var(--font-fragment-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ink {
+  color: var(--ink);
+  opacity: 0.75;
+}
+
+.accent {
+  color: var(--accent);
+}

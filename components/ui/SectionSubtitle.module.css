@@ -1,0 +1,22 @@
+.subtitle {
+  margin: 0;
+  font-family: var(--font-albert-sans);
+  font-weight: 400;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.8s var(--ease-primary), transform 0.8s var(--ease-primary),
+    color 0.4s ease;
+}
+
+.subtitle.inView {
+  opacity: 0.75;
+  transform: translateY(0);
+}
+
+.center {
+  text-align: center;
+  margin-inline: auto;
+}

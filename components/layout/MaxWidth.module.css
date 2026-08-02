@@ -1,0 +1,16 @@
+.maxWidth {
+  width: 100%;
+  margin-inline: auto;
+}
+
+.default {
+  max-width: 90rem;
+}
+
+.narrow {
+  max-width: 60rem;
+}
+
+.wide {
+  max-width: 100rem;
+}

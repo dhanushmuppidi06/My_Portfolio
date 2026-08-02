@@ -1,0 +1,56 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.center {
+  align-items: center;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: var(--font-fragment-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.8s var(--ease-primary), transform 0.8s var(--ease-primary),
+    color 0.4s ease;
+}
+
+.eyebrow.inView {
+  opacity: 0.85;
+  transform: translateY(0);
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-albert-sans);
+  font-weight: 300;
+  /* Same family as the Hero's clamp(5.4rem, 6.2vw, 6.8rem), scaled down for body sections. */
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  transition: color 0.4s ease;
+}
+
+.line {
+  display: block;
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.9s var(--ease-primary), transform 0.9s var(--ease-primary);
+}
+
+.line.inView {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.accent {
+  color: var(--accent);
+}

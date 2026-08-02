@@ -1,0 +1,51 @@
+.wrap {
+  position: relative;
+}
+
+.trigger {
+  display: inline-flex;
+}
+
+@media (min-width: 768px) {
+  .trigger {
+    display: none;
+  }
+}
+
+.panel {
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 12rem;
+  padding: 0.75rem;
+  border-radius: 1rem;
+  border: 1px solid var(--gridline);
+  background: var(--paper);
+  box-shadow: 0 12px 28px rgba(10, 14, 20, 0.12);
+  list-style: none;
+  margin: 0;
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+  transition: opacity 0.25s var(--ease-primary), transform 0.25s var(--ease-primary);
+}
+
+.panel.open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.panelLink {
+  display: block;
+  padding: 0.6rem 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .panel {
+    display: none;
+  }
+}

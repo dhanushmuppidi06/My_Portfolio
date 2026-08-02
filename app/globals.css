@@ -3,18 +3,39 @@
 @tailwind utilities;
 
 :root {
-  --paper: #edf5ff;
-  --ink: #0a0e14;
-  --gridline: rgba(10, 14, 20, 0.08);
-  --accent: #3d5aff;
-  --ease-primary: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-:root[data-theme="dark"] {
   --paper: #f4f1ea;
   --ink: #14110d;
   --gridline: rgba(20, 17, 13, 0.08);
   --accent: #d6a13c;
+  --ease-primary: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Spacing scale — extends the gap values already used across the Hero
+     (0.4rem / 0.5rem / 0.75rem / 0.85rem / 1.5rem / 2.5rem) with the
+     larger steps a full page of sections will need. */
+  --space-3xs: 0.4rem;
+  --space-2xs: 0.75rem;
+  --space-xs: 1rem;
+  --space-sm: 1.5rem;
+  --space-md: 2.5rem;
+  --space-lg: 4rem;
+  --space-xl: 6rem;
+  --space-2xl: 8rem;
+
+  /* Same horizontal inset the Hero uses for every edge-anchored element. */
+  --space-section-x: max(5.6vw, 2rem);
+  /* Vertical rhythm between stacked sections. */
+  --space-section-y: clamp(5rem, 9vw, 8rem);
+
+  /* Shape */
+  --radius-pill: 999px;
+  --radius-card: 1.25rem;
+}
+
+:root[data-theme="dark"] {
+  --paper: #edf5ff;
+  --ink: #0a0e14;
+  --gridline: rgba(10, 14, 20, 0.08);
+  --accent: #3d5aff;
 }
 
 * {
@@ -38,6 +59,11 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+/* Generic section rhythm — pair with <Container> inside a <section className="section">. */
+.section {
+  padding-block: var(--space-section-y);
 }
 
 ul {
