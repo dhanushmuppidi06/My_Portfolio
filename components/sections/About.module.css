@@ -1,0 +1,267 @@
+.section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Two-column editorial split ---------- */
+
+.split {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.storyColumn {
+  order: 2;
+  max-width: 34rem;
+}
+
+.portraitColumn {
+  order: 1;
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .split {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: start;
+    gap: var(--space-2xl);
+  }
+
+  .storyColumn {
+    order: 0;
+    max-width: none;
+    padding-top: var(--space-xs);
+  }
+
+  .portraitColumn {
+    order: 0;
+    position: sticky;
+    top: var(--space-xl);
+  }
+}
+
+/* ---------- Story ---------- */
+
+.paragraphs {
+  width: 100%;
+}
+
+.paragraph {
+  margin: 0;
+  font-family: var(--font-albert-sans);
+  font-weight: 400;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--ink);
+  opacity: 0.82;
+  transition: color 0.4s ease;
+}
+
+/* ---------- Quick facts ---------- */
+
+.facts {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.factRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--gridline);
+  transition: border-color 0.4s ease;
+}
+
+.factRow:first-child {
+  padding-top: 0;
+}
+
+.factRow:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.factLabel {
+  white-space: nowrap;
+}
+
+.factValue {
+  margin: 0;
+  text-align: right;
+  max-width: 60%;
+  font-family: var(--font-albert-sans);
+  font-weight: 400;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--ink);
+  opacity: 0.85;
+  transition: color 0.4s ease;
+}
+
+/* ---------- Portrait — editorial product photograph, not a profile card ---------- */
+
+.portraitFigure {
+  margin: 0;
+  width: 100%;
+  max-width: 24rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 1024px) {
+  .portraitFigure {
+    max-width: none;
+    margin-inline: 0;
+  }
+}
+
+.portraitFrame {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 1.75rem;
+  border: 1px solid var(--gridline);
+  background: var(--paper);
+  box-shadow: 0 1px 2px rgba(10, 14, 20, 0.05), 0 40px 70px -32px rgba(10, 14, 20, 0.32);
+  transition: border-color 0.4s ease, box-shadow 0.4s var(--ease-primary);
+}
+
+.portraitFrame:hover,
+.portraitFrame:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--gridline));
+  box-shadow: 0 1px 2px rgba(10, 14, 20, 0.05), 0 48px 84px -30px rgba(10, 14, 20, 0.38);
+}
+
+.portraitImage {
+  object-fit: cover;
+  filter: grayscale(0.3) contrast(1.03) saturate(0.95);
+  transform: scale(1.001);
+  transition: filter 0.7s var(--ease-primary), transform 0.7s var(--ease-primary);
+}
+
+.portraitFrame:hover .portraitImage,
+.portraitFrame:focus-within .portraitImage {
+  filter: grayscale(0) contrast(1) saturate(1);
+  transform: scale(1.035);
+}
+
+.plate {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 1;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 78%, transparent);
+  backdrop-filter: blur(6px);
+  font-family: var(--font-fragment-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0.8;
+}
+
+/* Technical corner ticks — same formal language as ProjectShowcase's media frame. */
+.cornerTick {
+  position: absolute;
+  z-index: 1;
+  width: 1.4rem;
+  height: 1.4rem;
+  opacity: 0.55;
+  transition: opacity 0.4s var(--ease-primary);
+  pointer-events: none;
+}
+
+.cornerTick[data-corner="tl"] {
+  top: 0.9rem;
+  left: 0.9rem;
+  border-top: 1px solid var(--accent);
+  border-left: 1px solid var(--accent);
+}
+
+.cornerTick[data-corner="br"] {
+  bottom: 0.9rem;
+  right: 0.9rem;
+  border-bottom: 1px solid var(--accent);
+  border-right: 1px solid var(--accent);
+}
+
+.portraitFrame:hover .cornerTick,
+.portraitFrame:focus-within .cornerTick {
+  opacity: 0.95;
+}
+
+.portraitCaption {
+  margin-top: 0.9rem;
+  font-family: var(--font-fragment-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  opacity: 0.55;
+  text-align: center;
+  transition: color 0.4s ease;
+}
+
+@media (min-width: 1024px) {
+  .portraitCaption {
+    text-align: left;
+  }
+}
+
+/* ---------- Closing statement ---------- */
+
+.closingWrap {
+  padding-top: var(--space-sm);
+  max-width: 46rem;
+}
+
+/* ---------- Transition cue — bridges into Featured Projects ---------- */
+
+.transitionCueWrap {
+  position: absolute;
+  left: 50%;
+  bottom: var(--space-lg);
+  transform: translateX(-50%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.transitionCue {
+  display: flex;
+}
+
+.transitionLink {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--accent);
+  opacity: 0.6;
+  pointer-events: auto;
+  transition: opacity 0.4s ease, transform 0.4s var(--ease-primary);
+}
+
+.transitionLink:hover,
+.transitionLink:focus-visible {
+  opacity: 1;
+  transform: translateY(3px);
+}
+
+.transitionLine {
+  width: 1px;
+  height: 2.75rem;
+  background: var(--accent);
+  transition: background-color 0.4s ease;
+}

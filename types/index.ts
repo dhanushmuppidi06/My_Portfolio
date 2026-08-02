@@ -40,3 +40,9 @@ export type Achievement = {
   description: string;
   date?: string;
 };
+
+/** A single label/value pair in the About section's quick-facts list. */
+export type AboutFact = {
+  label: string;
+  value: string;
+};
